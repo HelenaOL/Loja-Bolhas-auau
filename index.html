@@ -1,307 +1,317 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DreamyGlow</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio - Template Base</title>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Ícones -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-  <!-- Fonte Cocogoose -->
-  <link href="https://fonts.cdnfonts.com/css/cocogoose-pro" rel="stylesheet">
-
+  <!-- ==========================
+       ESTILOS
+       ========================== -->
   <style>
-    /* --- Temas de cor --- */
     :root {
-      --bg-color: #ffffff;
-      --text-color: #222;
-      --header-color: #6ec6ff;
-      --card-title: #0288d1;
-
-      --bubble-color: rgba(0, 150, 255, 0.15);
+      --primary: #c7a6ff; 
+      --primary2: #b691ff;
+      --accent: #e8d8ff;
+      --dark: #1f1f1f;
+      --light-bg: #ffffff;
+      --light-text: #1f1f1f;
+      --dark-bg: #1a1128;
+      --dark-text: #f1eaff;
     }
 
-    [data-theme="dark"] {
-      --bg-color: #0d1b2a;
-      --text-color: #e7e7e7;
-      --header-color: #1b263b;
-      --card-title: #4dabf7;
-
-      --bubble-color: rgba(255, 255, 255, 0.1);
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: 'Poppins', sans-serif;
-      overflow-x: hidden;
-      position: relative;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(180deg,#faf7ff 0%, #f5f0ff 40%, #efe6ff 100%);
+      color: var(--light-text);
+      padding-top: 90px;
+      transition: .3s;
     }
 
-    /* Bolhas de fundo */
-    .bubble {
-      position: absolute;
-      background: var(--bubble-color);
-      border-radius: 50%;
-      filter: blur(5px);
-      animation: float 10s infinite ease-in-out;
+    /* ESTRELAS */
+    body::before {
+      content:" ✦ ✧ ✶ ✷ ✸ ✹";
+      font-size: 40px;
+      color: #dccbff;
+      position: fixed;
+      left: 5%;
+      top: 10%;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    body::after {
+      content:"✦ ✧ ✶ ✷ ✸ ✹ ";
+      font-size: 35px;
+      color: #ccb8ff;
+      position: fixed;
+      right: 8%;
+      bottom: 15%;
+      opacity: 0.28;
+      pointer-events: none;
     }
 
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-40px); }
-      100% { transform: translateY(0px); }
-    }
-
-    .bubble:nth-child(1) { width: 180px; height: 180px; top: 10%; left: 5%; }
-    .bubble:nth-child(2) { width: 250px; height: 250px; top: 60%; left: 80%; animation-duration: 14s; }
-    .bubble:nth-child(3) { width: 120px; height: 120px; top: 40%; left: 30%; animation-duration: 12s; }
-    .bubble:nth-child(4) { width: 90px; height: 90px; top: 75%; left: 10%; animation-duration: 9s; }
-
-    /* Navbar */
+    /* NAVBAR */
     .navbar {
-      background-color: var(--header-color) !important;
+      background: linear-gradient(90deg,var(--primary),var(--primary2));
+      transition: .3s;
     }
+    .navbar-brand, .nav-link { color:white !important; }
 
-    .navbar-brand {
-      font-family: 'Cocogoose Pro', sans-serif;
-      font-size: 1.8rem;
-      color: white !important;
-    }
-
-    .nav-link {
-      color: white !important;
-      font-weight: 500;
-    }
-
-    /* Botão alternância */
-    .theme-toggle {
-      background: white;
-      border-radius: 10px;
-      padding: 5px 12px;
-      font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-    }
-
-    /* Carrossel */
-    .carousel-item img {
-      height: 500px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-
-    /* Cards */
-    .card {
-      border: none;
-      border-radius: 20px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: scale(1.05);
-    }
-
-    .card-title {
-      color: var(--card-title);
-      font-family: 'Cocogoose Pro', sans-serif;
-    }
-
-    /* Login */
-    .login-box {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    }
-
-    /* Rodapé */
-    footer {
-      background-color: var(--header-color);
+    /* Botão Dark-Light */
+    .mode-btn {
+      background: rgba(255,255,255,0.3);
+      border: 2px solid white;
       color: white;
-      padding: 40px 0;
-      margin-top: 60px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: .3s;
+    }
+    .mode-btn:hover { background:white; color: var(--primary); }
+
+    /* Seções */
+    section { padding: 60px 0; }
+
+    .about-card {
+      border-radius:18px;
+      padding:30px;
+      background: #ffffffbd;
+      box-shadow:0 8px 30px rgba(120,69,255,0.15);
+    }
+
+    .skill-box {
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      font-weight:600;
+    }
+
+    .card-project {
+      border:none;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:.25s;
+    }
+    .card-project:hover {
+      transform:translateY(-8px);
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    footer {
+      background: linear-gradient(90deg,var(--primary),var(--primary2));
+      color:white;
+      padding:30px 0;
+    }
+
+    /* ====== MODO ESCURO ====== */
+    body.dark-mode {
+      background: var(--dark-bg);
+      color: var(--dark-text);
+    }
+    body.dark-mode .about-card {
+      background: #2a1c3d;
+      color: var(--dark-text);
+    }
+    body.dark-mode .skill-box {
+      background:#33204d;
+      color:white;
+    }
+    body.dark-mode .navbar {
+      background:linear-gradient(90deg,#6f41b9,#5430a6);
+    }
+    body.dark-mode footer {
+      background:linear-gradient(90deg,#6f41b9,#5430a6);
+    }
+    body.dark-mode section.bg-light {
+      background:#26183b !important;
     }
   </style>
 </head>
-<body data-theme="light">
+<body>
 
-  <!-- Bolhas de fundo -->
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg fixed-top">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand" href="#">DreamyGlow 🫧</a>
+      <a class="navbar-brand" href="#">Meu Portfólio</a>
+
+      <!-- Botão Light / Dark / Auto -->
+      <div class="ms-3">
+        <select id="themeSwitcher" class="mode-btn">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav me-3">
-          <li class="nav-item"><a class="nav-link" href="#home">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="#produtos">Produtos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#login">Login</a></li>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contatos</a></li>
         </ul>
 
-        <button id="modeButton" class="theme-toggle">Auto</button>
+        <!-- Redes sociais -->
+        <div class="d-flex gap-3 ms-3">
+          <a href="https://br.pinterest.com/Kimzoca_/_saved/" class="text-white fs-4"><i class="fab fa-pinterest"></i></a>
+          <a href="https://wa.me/5511964747178" class="text-white fs-4"><i class="fab fa-whatsapp"></i></a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <div style="margin-top: 90px;"></div>
+  <!-- HERO -->
+  <header id="home" class="balloon-bg">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 py-5">
+          <div class="about-card">
+            <h1 class="display-6">Bem-vindo ao meu mundo!</h1>
+            <p class="lead">Olá! Eu sou a Kimzoca, uma designer gráfica ✨💜</p>
+            <p>
+              <a href="#projetos" class="btn btn-light btn-lg"><i class="fa-solid fa-folder-open"></i> Meus projetos</a>
+              <a href="#contato" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-envelope"></i> Contato</a>
+            </p>
+          </div>
+        </div>
 
-  <!-- Carrossel -->
-  <section id="home" class="container mt-4">
-    <div id="carouselKpop" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner rounded-4 shadow-lg">
-        <div class="carousel-item active">
-          <img src="img/download (2).gif" class="d-block w-100">
+        <div class="col-lg-6 d-none d-lg-block text-center">
+          <img src="img/Winter of aespa _ Purple Cover.jpg" class="img-fluid rounded-circle shadow-lg" style="max-width:320px;">
         </div>
-        <div class="carousel-item">
-          <img src="img/download.gif" class="d-block w-100">
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="container py-5">
+    <h2 class="mb-4">Sobre Mim</h2>
+    <p>
+      Sou uma designer gráfica apaixonada por criar identidades visuais, artes digitais e projetos que misturam criatividade e estética.
+    </p>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades" class="container py-5">
+    <h2 class="mb-4">Habilidades</h2>
+    <div class="row g-4">
+      <div class="col-6 col-md-3"><div class="skill-box text-center">Design Soft</div></div>
+      <div class="col-6 col-md-3"><div class="skill-box text-center">Dark Aesthetic</div></div>
+      <div class="col-6 col-md-3"><div class="skill-box text-center">Colagem</div></div>
+      <div class="col-6 col-md-3"><div class="skill-box text-center">Minimalismo</div></div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2>Designs!!</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-project">
+            <img src="img/_ 📸 — 𝓓esign 𝐁aek 𝐂irrus.jpg" alt="">
+            <div class="card-body">
+              <h5>Baek Cirrus 📸 </h5>
+              <p> Design Baek Cirrus Lost In The Cloud.</p>
+            </div>
+          </div>
         </div>
-        <div class="carousel-item">
-          <img src="img/download (1).gif" class="d-block w-100">
+
+        <div class="col-md-4">
+          <div class="card card-project">
+            <img src="img/_🍊— 𝒟esign “𝐏edido 𝐄ntregue” !! 𝐃irty 𝐖ork.jpg" alt="">
+            <div class="card-body">
+              <h5>"Pedido entregue!" 🍊</h5>
+              <p>Design "Pedido entregue!" Original (não permitido para uso). </p>
+            </div>
+          </div>
         </div>
-        <div class="carousel-item">
-          <img src="img/bolhas.gif" class="d-block w-100">
+
+        <div class="col-md-4">
+          <div class="card card-project">
+            <img src="img/_🩰— 𝒟esign 𝐇irai 𝐌omo 𝐍ew 𝐏ost.jpg" alt="">
+            <div class="card-body">
+              <h5> New Post, Hirai Momo 🩰</h5>
+              <p>Design "New Post" Tema Hirai Momo.</p>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- Produtos -->
-  <section id="produtos" class="container my-5">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold" style="color: var(--card-title); font-family: 'Cocogoose Pro', sans-serif;">Linha de Maquiagem</h2>
-      <p>Produtos premium com qualidade da DreamyGlow! 🌟</p>
-    </div>
+  <!-- CONTATO -->
+  <section id="contato" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="mb-4">Contato</h2>
+      <p class="mb-4">Minhas redes:</p>
 
-    <div class="row g-4 justify-content-center">
+      <div class="d-flex justify-content-center gap-4">
 
-      <!-- Exemplo de card -->
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card text-center p-3">
-          <img src="img/download (3).jpg" class="card-img-top rounded-3">
-          <div class="card-body">
-            <h5 class="card-title">Base Hidratante</h5>
-            <p class="card-text">Cobertura leve e acabamento natural.</p>
-          </div>
-        </div>
+        <!-- WhatsApp automático -->
+        <a href="https://wa.me/5511964747178" class="btn btn-success px-4 py-2" target="_blank">
+          <i class="fab fa-whatsapp"></i> Meu WhatsApp
+        </a>
+
+        <!-- Pinterest -->
+        <a href="https://br.pinterest.com/Kimzoca_/_saved/" class="btn btn-danger px-4 py-2" target="_blank">
+          <i class="fab fa-pinterest"></i> Meu Pinterest
+        </a>
+
       </div>
-
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card text-center p-3">
-          <img src="img/Batom Dior Rouge Dior Balm 001 Dior Midnight 3,2G.jpg" class="card-img-top rounded-3">
-          <div class="card-body">
-            <h5 class="card-title"> Batom Hidratante</h5>
-            <p class="card-text">Acabamento perfeito.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card text-center p-3">
-          <img src="img/Delineador Dior Waterproof Diorshow On Stage Liner 091 Matte Black 0,55Ml INT22.jpg" class="card-img-top rounded-3">
-          <div class="card-body">
-            <h5 class="card-title">Delineador</h5>
-            <p class="card-text"> Pincel macio, delineado perfeito.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-sm-6 col-md-4 col-lg-3">
-        <div class="card text-center p-3">
-          <img src="img/Descubre las novedades en maquillaje, cuidado de la piel y fragancias para 2024 _ DIOR.jpg" class="card-img-top rounded-3">
-          <div class="card-body">
-            <h5 class="card-title">Gloss Hidratante</h5>
-            <p class="card-text">Cobertura brilhante, destaque perfeito.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Repita seus outros cards normalmente -->
     </div>
   </section>
 
-  <!-- Login -->
-  <section id="login" class="container my-5">
-    <div class="col-md-6 mx-auto login-box">
-      <h3 class="fw-bold text-center mb-3" style="color: var(--card-title);">Área de Login</h3>
-
-      <form>
-        <label class="form-label">Nome completo</label>
-        <input type="text" class="form-control mb-3">
-
-        <label class="form-label">Email ou Telefone</label>
-        <input type="text" class="form-control mb-3">
-
-        <label class="form-label">Senha</label>
-        <input type="password" class="form-control mb-4">
-
-        <button class="btn btn-primary w-100" style="background: var(--card-title); border: none;">
-          Entrar
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Rodapé -->
+  <!-- FOOTER -->
   <footer>
     <div class="container text-center">
-      <h5 class="fw-bold">DreamyGlow 💙</h5>
-      <p>A loja perfeita de cosméticos inspirados na sua beleza!</p>
-
-      <div class="social-icons mb-3">
-        <a href="https://www.instagram.com/" class="text-white mx-2"><i class="fab fa-instagram fa-lg"></i></a>
-        <a href="https://www.tiktok.com/login?redirect_url=https%3A%2F%2Fwww.tiktok.com%2Fpt-BR%2F&lang=en&enter_method=mandatory" class="text-white mx-2"><i class="fab fa-tiktok fa-lg"></i></a>
-        <a href="https://www.youtube.com/" class="text-white mx-2"><i class="fab fa-youtube fa-lg"></i></a>
-      </div>
-
-      <p class="mb-0">&copy; 2025 DreamyGlow. Todos os direitos reservados.</p>
+      <h5 class="mb-1">Meu Portfólio</h5>
+      <p class="small">Links úteis: <a href="https://br.linkedin.com/" class="text-white" target="_blank">LinkedIn</a></p>
+      <p class="mb-0">&copy; 2025 - Todos os direitos reservados.</p>
     </div>
   </footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Script modo escuro/claro/auto -->
+  <!-- SCRIPT: Alternância Light / Dark / Auto -->
   <script>
-    const btn = document.getElementById("modeButton");
-    const body = document.body;
+    const select = document.getElementById("themeSwitcher");
 
-    let mode = "auto";
-
-    function updateTheme() {
-      if (mode === "light") body.setAttribute("data-theme", "light");
-      if (mode === "dark") body.setAttribute("data-theme", "dark");
-      if (mode === "auto") {
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        body.setAttribute("data-theme", prefersDark ? "dark" : "light");
+    function applyTheme(mode) {
+      if (mode === "dark") {
+        document.body.classList.add("dark-mode");
+      } else if (mode === "light") {
+        document.body.classList.remove("dark-mode");
+      } else { 
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.body.classList.add("dark-mode");
+        } else {
+          document.body.classList.remove("dark-mode");
+        }
       }
-      btn.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
     }
 
-    btn.addEventListener("click", () => {
-      if (mode === "auto") mode = "light";
-      else if (mode === "light") mode = "dark";
-      else mode = "auto";
-      updateTheme();
-    });
-
-    updateTheme();
+    select.addEventListener("change", () => applyTheme(select.value));
+    applyTheme("auto");  
   </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+ 
